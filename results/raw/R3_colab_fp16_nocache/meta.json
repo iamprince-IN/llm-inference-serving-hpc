@@ -1,0 +1,47 @@
+{
+  "config": {
+    "name": "R3_colab_fp16_nocache",
+    "description": "vLLM fp16: continuous batching + PagedAttention.",
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "servers": [
+      {
+        "cmd": "vllm serve Qwen/Qwen2.5-3B-Instruct --dtype half --max-model-len 4096 --gpu-memory-utilization 0.90 --port 8000 --no-enable-prefix-caching",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "0"
+        },
+        "url": "http://localhost:8000"
+      }
+    ],
+    "users": [
+      1,
+      2,
+      8
+    ],
+    "duration": 60,
+    "max_tokens": 128,
+    "repeats": 2,
+    "prompts": "prompts/dolly_200.jsonl",
+    "startup_timeout": 1200
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.22.2",
+    "vllm": "0.34.0",
+    "gpu": [
+      "Tesla T4, 15360 MiB, 580.82.07"
+    ],
+    "git_commit": "6ba7e58"
+  },
+  "kv_cache_log_lines": [
+    "R3_colab_fp16_nocache_server0.log: (EngineCore pid=1484) INFO 12-01 19:30:55 [utils.py:419] Using LBNHC KV cache layout.",
+    "R3_colab_fp16_nocache_server0.log: (EngineCore pid=1484) INFO 12-01 19:31:38 [gpu_worker.py:795] Available KV cache memory: 6.47 GiB",
+    "R3_colab_fp16_nocache_server0.log: (EngineCore pid=1484) INFO 12-01 19:32:15 [gpu_worker.py:1175] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 6.06 GiB for consumed memory (weights + non-torch), 0.57 GiB for peak activation, and 0.51 GiB for CUDAGraph memory. ",
+    "R3_colab_fp16_nocache_server0.log: (EngineCore pid=1484) INFO 12-01 19:32:19 [extensible_kv_cache.py:693] Memory after warmup: 7.75 GiB free, 0.07 GiB committed to the KV cache, 0.57 GiB kept for transient activations (0.57 GiB allocated at peak, 0.46 GiB of torch reservation growth); 2688 KV cache blocks (5.91 GiB) fit within the re",
+    "R3_colab_fp16_nocache_server0.log: (EngineCore pid=1484) INFO 12-01 19:32:19 [kv_cache_utils.py:1168] GPU KV cache size: 172,032 tokens, Maximum concurrency for 4,096 tokens per request: 42.00x",
+    "R3_colab_fp16_nocache_server0.log: (EngineCore pid=1484) INFO 12-01 19:32:19 [extensible_kv_cache.py:536] Extended KV cache to 2688 blocks (5.91 GiB).",
+    "R3_colab_fp16_nocache_server0.log: (EngineCore pid=1484) INFO 12-01 19:32:19 [core.py:451] init engine (profile, create kv cache, warmup model) took 83.84 s (compilation: 27.00 s)"
+  ],
+  "started": "2026-12-01 19:32:24"
+}
