@@ -1,0 +1,48 @@
+{
+  "config": {
+    "name": "E10_mbt8192",
+    "description": "Long ~2k-token prompts, at most 8192 tokens of work per step.",
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "servers": [
+      {
+        "cmd": "vllm serve Qwen/Qwen2.5-3B-Instruct --dtype half --max-model-len 4096 --gpu-memory-utilization 0.90 --port 8000 --no-enable-prefix-caching --max-num-batched-tokens 8192 --max-num-seqs 128",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "0"
+        },
+        "url": "http://localhost:8000"
+      }
+    ],
+    "users": [
+      4,
+      16,
+      32
+    ],
+    "duration": 60,
+    "max_tokens": 128,
+    "repeats": 2,
+    "prompts": "prompts/long_2k.jsonl",
+    "startup_timeout": 1800
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.22.2",
+    "vllm": "0.34.0",
+    "gpu": [
+      "Tesla T4, 15360 MiB, 580.178.04",
+      "Tesla T4, 15360 MiB, 580.178.04"
+    ],
+    "git_commit": "0a00a2e"
+  },
+  "kv_cache_log_lines": [
+    "E10_mbt8192_server0.log: (EngineCore pid=1712) INFO 12-03 16:29:51 [utils.py:419] Using LBNHC KV cache layout.",
+    "E10_mbt8192_server0.log: (EngineCore pid=1712) INFO 12-03 16:30:24 [gpu_worker.py:795] Available KV cache memory: 6.5 GiB",
+    "E10_mbt8192_server0.log: (EngineCore pid=1712) INFO 12-03 16:31:03 [gpu_worker.py:1175] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 6.0 GiB for consumed memory (weights + non-torch), 0.61 GiB for peak activation, and 0.32 GiB for CUDAGraph memory. R",
+    "E10_mbt8192_server0.log: (EngineCore pid=1712) INFO 12-03 16:31:04 [extensible_kv_cache.py:693] Memory after warmup: 8.02 GiB free, 0.07 GiB committed to the KV cache, 0.8 GiB kept for transient activations (0.61 GiB allocated at peak, 0.8 GiB of torch reservation growth); 2720 KV cache blocks (5.98 GiB) fit within the requ",
+    "E10_mbt8192_server0.log: (EngineCore pid=1712) INFO 12-03 16:31:04 [kv_cache_utils.py:1168] GPU KV cache size: 174,080 tokens, Maximum concurrency for 4,096 tokens per request: 42.50x",
+    "E10_mbt8192_server0.log: (EngineCore pid=1712) INFO 12-03 16:31:04 [extensible_kv_cache.py:536] Extended KV cache to 2720 blocks (5.98 GiB).",
+    "E10_mbt8192_server0.log: (EngineCore pid=1712) INFO 12-03 16:31:04 [core.py:451] init engine (profile, create kv cache, warmup model) took 72.63 s (compilation: 19.73 s)"
+  ],
+  "started": "2026-12-03 16:31:09"
+}

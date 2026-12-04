@@ -1,0 +1,69 @@
+{
+  "C7": {
+    "status": "ok",
+    "minutes": 15.875802648067474,
+    "finished": "2026-12-03 15:23:46"
+  },
+  "C8": {
+    "status": "ok",
+    "minutes": 12.746127092838288,
+    "finished": "2026-12-03 15:36:31"
+  },
+  "E7c": {
+    "status": "ok",
+    "minutes": 25.30869739850362,
+    "finished": "2026-12-03 16:01:50"
+  },
+  "E7d": {
+    "status": "ok",
+    "minutes": 25.38392190138499,
+    "finished": "2026-12-03 16:27:13"
+  },
+  "F": {
+    "status": "ok",
+    "minutes": 0.08765716950098673,
+    "finished": "2026-12-03 16:27:19"
+  },
+  "E4s:quantise": {
+    "status": "failed",
+    "error": "RuntimeError: command failed (1): CUDA_VISIBLE_DEVICES=0 /tmp/venvq/bin/python scripts/quantize_awq_self.py --out /tmp/qwen3b-selfawq",
+    "log_tail": "",
+    "minutes": 1.9163662393887837,
+    "finished": "2026-12-03 16:29:14"
+  },
+  "E10:E10_mbt8192": {
+    "status": "ok",
+    "minutes": 9.026157406965892,
+    "finished": "2026-12-03 16:38:16"
+  },
+  "E10:E10_mbt1024": {
+    "status": "ok",
+    "minutes": 8.728715459505716,
+    "finished": "2026-12-03 16:47:00"
+  },
+  "E10:E10_mbt256": {
+    "status": "ok",
+    "minutes": 9.949416848023732,
+    "finished": "2026-12-03 16:56:57"
+  },
+  "E11:E11a_olmoe_tp2": {
+    "status": "ok",
+    "minutes": 24.611160000165302,
+    "finished": "2026-12-03 17:21:34"
+  },
+  "E11:E11b_olmoe_tp2_ep": {
+    "status": "ok",
+    "minutes": 23.579198877016704,
+    "finished": "2026-12-03 17:45:09"
+  },
+  "E12:E12a_spec_draft": {
+    "status": "ok",
+    "minutes": 11.843467823664348,
+    "finished": "2026-12-03 17:57:01"
+  },
+  "E12:E12b_spec_ngram": {
+    "status": "ok",
+    "minutes": 11.161758879820505,
+    "finished": "2026-12-03 18:08:11"
+  }
+}

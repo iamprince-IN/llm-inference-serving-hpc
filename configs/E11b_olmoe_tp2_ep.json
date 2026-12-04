@@ -1,0 +1,25 @@
+{
+  "name": "E11b_olmoe_tp2_ep",
+  "description": "OLMoE-1B-7B, expert parallel over 2 GPUs.",
+  "model": "allenai/OLMoE-1B-7B-0924-Instruct",
+  "servers": [
+    {
+      "cmd": "vllm serve allenai/OLMoE-1B-7B-0924-Instruct --dtype half --max-model-len 4096 --gpu-memory-utilization 0.90 --port 8000 --no-enable-prefix-caching --tensor-parallel-size 2 --enable-expert-parallel",
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0,1"
+      },
+      "url": "http://localhost:8000"
+    }
+  ],
+  "users": [
+    1,
+    8,
+    32,
+    64
+  ],
+  "duration": 60,
+  "max_tokens": 128,
+  "repeats": 2,
+  "prompts": "prompts/dolly_200_olmoe.jsonl",
+  "startup_timeout": 1800
+}

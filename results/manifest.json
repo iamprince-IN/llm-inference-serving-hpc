@@ -1,0 +1,37 @@
+{
+  "git_commit": "0a00a2e9062e339f391e810fa03c47aac1689544",
+  "git_dirty": true,
+  "python": "3.12.3",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "key_packages": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.22.2",
+    "nixl": null
+  },
+  "packages_sha256": "90bc476c99c8c8f783f0127f536bcfc9313ea9e515cb3aef25eb35daebd8b2e0",
+  "gpu": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+  "cpus": 4,
+  "container": {
+    "os_release": {
+      "PRETTY_NAME": "Ubuntu 24.04.4 LTS",
+      "VERSION_ID": "24.04"
+    },
+    "container_id": null,
+    "image_env": {
+      "KAGGLE_DOCKER_IMAGE": "gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf"
+    }
+  },
+  "model_revisions": {
+    "Qwen/Qwen2.5-3B-Instruct": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "Qwen/Qwen2.5-3B-Instruct-AWQ": "3559b226e8ce77211e2c1bd7ddfb7686fec4d6dd",
+    "allenai/OLMoE-1B-7B-0924-Instruct": "7f1c97f440f06ce36705e4f2b843edb5925f4498",
+    "qwen3b-selfawq": "unavailable: RepositoryNotFoundError"
+  },
+  "seeds": {
+    "prompt_sampling": 42,
+    "load_generator": "1000 * repeat + user",
+    "evaluation": 0,
+    "decoding": "greedy (temperature 0)"
+  }
+}

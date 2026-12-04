@@ -1,0 +1,53 @@
+{
+  "config": {
+    "name": "E7c_vllm_awq_tp2",
+    "description": "AWQ split over 2 GPUs (tensor parallel).",
+    "model": "Qwen/Qwen2.5-3B-Instruct-AWQ",
+    "servers": [
+      {
+        "cmd": "vllm serve Qwen/Qwen2.5-3B-Instruct-AWQ --quantization awq --dtype half --max-model-len 4096 --gpu-memory-utilization 0.90 --port 8000 --no-enable-prefix-caching --tensor-parallel-size 2",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "0,1"
+        },
+        "url": "http://localhost:8000"
+      }
+    ],
+    "users": [
+      1,
+      8,
+      32,
+      64,
+      128
+    ],
+    "duration": 90,
+    "max_tokens": 128,
+    "repeats": 3,
+    "prompts": "prompts/dolly_200.jsonl",
+    "startup_timeout": 1800
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.22.2",
+    "vllm": "0.34.0",
+    "gpu": [
+      "Tesla T4, 15360 MiB, 580.178.04",
+      "Tesla T4, 15360 MiB, 580.178.04"
+    ],
+    "git_commit": "0a00a2e"
+  },
+  "kv_cache_log_lines": [
+    "E7c_vllm_awq_tp2_server0.log: (EngineCore pid=805) INFO 12-03 15:37:20 [utils.py:419] Using LBNHC KV cache layout.",
+    "E7c_vllm_awq_tp2_server0.log: (Worker_TP0 pid=827) INFO 12-03 15:37:59 [gpu_worker.py:795] Available KV cache memory: 11.63 GiB",
+    "E7c_vllm_awq_tp2_server0.log: (Worker_TP0 pid=827) INFO 12-03 15:38:32 [gpu_worker.py:1175] Free memory on device (14.33/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 1.25 GiB for consumed memory (weights + non-torch), 0.23 GiB for peak activation, and 1.33 GiB for CUDAGraph memory. R",
+    "E7c_vllm_awq_tp2_server0.log: (Worker_TP1 pid=828) INFO 12-03 15:38:32 [gpu_worker.py:1175] Free memory on device (14.33/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 1.25 GiB for consumed memory (weights + non-torch), 0.23 GiB for peak activation, and 1.33 GiB for CUDAGraph memory. R",
+    "E7c_vllm_awq_tp2_server0.log: (Worker_TP0 pid=827) INFO 12-03 15:38:33 [extensible_kv_cache.py:693] Memory after warmup: 11.68 GiB free, 0.07 GiB committed to the KV cache, 0.86 GiB kept for transient activations (0.73 GiB allocated at peak, 0.86 GiB of torch reservation growth); 8768 KV cache blocks (9.63 GiB) fit within the re",
+    "E7c_vllm_awq_tp2_server0.log: (Worker_TP1 pid=828) INFO 12-03 15:38:33 [extensible_kv_cache.py:693] Memory after warmup: 11.68 GiB free, 0.07 GiB committed to the KV cache, 0.86 GiB kept for transient activations (0.73 GiB allocated at peak, 0.86 GiB of torch reservation growth); 8768 KV cache blocks (9.63 GiB) fit within the re",
+    "E7c_vllm_awq_tp2_server0.log: (EngineCore pid=805) INFO 12-03 15:38:33 [kv_cache_utils.py:1168] GPU KV cache size: 561,152 tokens, Maximum concurrency for 4,096 tokens per request: 137.00x",
+    "E7c_vllm_awq_tp2_server0.log: (Worker_TP1 pid=828) INFO 12-03 15:38:33 [extensible_kv_cache.py:536] Extended KV cache to 8768 blocks (9.63 GiB).",
+    "E7c_vllm_awq_tp2_server0.log: (Worker_TP0 pid=827) INFO 12-03 15:38:33 [extensible_kv_cache.py:536] Extended KV cache to 8768 blocks (9.63 GiB).",
+    "E7c_vllm_awq_tp2_server0.log: (EngineCore pid=805) INFO 12-03 15:38:33 [core.py:451] init engine (profile, create kv cache, warmup model) took 72.99 s (compilation: 26.70 s)"
+  ],
+  "started": "2026-12-03 15:38:38"
+}

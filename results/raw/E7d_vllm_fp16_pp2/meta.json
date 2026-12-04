@@ -1,0 +1,53 @@
+{
+  "config": {
+    "name": "E7d_vllm_fp16_pp2",
+    "description": "16-bit, pipeline parallel over 2 GPUs.",
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "servers": [
+      {
+        "cmd": "vllm serve Qwen/Qwen2.5-3B-Instruct --dtype half --max-model-len 4096 --gpu-memory-utilization 0.90 --port 8000 --no-enable-prefix-caching --pipeline-parallel-size 2",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "0,1"
+        },
+        "url": "http://localhost:8000"
+      }
+    ],
+    "users": [
+      1,
+      8,
+      32,
+      64,
+      128
+    ],
+    "duration": 90,
+    "max_tokens": 128,
+    "repeats": 3,
+    "prompts": "prompts/dolly_200.jsonl",
+    "startup_timeout": 1800
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.22.2",
+    "vllm": "0.34.0",
+    "gpu": [
+      "Tesla T4, 15360 MiB, 580.178.04",
+      "Tesla T4, 15360 MiB, 580.178.04"
+    ],
+    "git_commit": "0a00a2e"
+  },
+  "kv_cache_log_lines": [
+    "E7d_vllm_fp16_pp2_server0.log: (EngineCore pid=1197) INFO 12-03 16:02:38 [utils.py:419] Using LBNHC KV cache layout.",
+    "E7d_vllm_fp16_pp2_server0.log: (Worker_PP0 pid=1219) INFO 12-03 16:02:55 [gpu_worker.py:795] Available KV cache memory: 9.28 GiB",
+    "E7d_vllm_fp16_pp2_server0.log: (Worker_PP0 pid=1219) INFO 12-03 16:03:33 [gpu_worker.py:1175] Free memory on device (14.33/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 3.23 GiB for consumed memory (weights + non-torch), 0.6 GiB for peak activation, and 0.3 GiB for CUDAGraph memory. Re",
+    "E7d_vllm_fp16_pp2_server0.log: (Worker_PP1 pid=1220) INFO 12-03 16:03:33 [gpu_worker.py:1175] Free memory on device (14.33/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 3.43 GiB for consumed memory (weights + non-torch), 0.24 GiB for peak activation, and 0.3 GiB for CUDAGraph memory. R",
+    "E7d_vllm_fp16_pp2_server0.log: (Worker_PP0 pid=1219) INFO 12-03 16:03:34 [extensible_kv_cache.py:693] Memory after warmup: 10.7 GiB free, 0.04 GiB committed to the KV cache, 0.6 GiB kept for transient activations (0.6 GiB allocated at peak, 0.16 GiB of torch reservation growth); 8096 KV cache blocks (8.89 GiB) fit within the requ",
+    "E7d_vllm_fp16_pp2_server0.log: (Worker_PP1 pid=1220) INFO 12-03 16:03:34 [extensible_kv_cache.py:693] Memory after warmup: 10.52 GiB free, 0.04 GiB committed to the KV cache, 0.48 GiB kept for transient activations (0.3 GiB allocated at peak, 0.48 GiB of torch reservation growth); 8032 KV cache blocks (8.82 GiB) fit within the re",
+    "E7d_vllm_fp16_pp2_server0.log: (EngineCore pid=1197) INFO 12-03 16:03:34 [kv_cache_utils.py:1168] GPU KV cache size: 514,048 tokens, Maximum concurrency for 4,096 tokens per request: 125.50x",
+    "E7d_vllm_fp16_pp2_server0.log: (Worker_PP1 pid=1220) INFO 12-03 16:03:34 [extensible_kv_cache.py:536] Extended KV cache to 8032 blocks (8.82 GiB).",
+    "E7d_vllm_fp16_pp2_server0.log: (Worker_PP0 pid=1219) INFO 12-03 16:03:34 [extensible_kv_cache.py:536] Extended KV cache to 8032 blocks (8.82 GiB).",
+    "E7d_vllm_fp16_pp2_server0.log: (EngineCore pid=1197) INFO 12-03 16:03:34 [core.py:451] init engine (profile, create kv cache, warmup model) took 56.88 s (compilation: 14.29 s)"
+  ],
+  "started": "2026-12-03 16:03:38"
+}

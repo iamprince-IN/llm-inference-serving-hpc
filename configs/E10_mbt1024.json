@@ -1,0 +1,24 @@
+{
+  "name": "E10_mbt1024",
+  "description": "Long ~2k-token prompts, at most 1024 tokens of work per step.",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "servers": [
+    {
+      "cmd": "vllm serve Qwen/Qwen2.5-3B-Instruct --dtype half --max-model-len 4096 --gpu-memory-utilization 0.90 --port 8000 --no-enable-prefix-caching --max-num-batched-tokens 1024 --max-num-seqs 128",
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0"
+      },
+      "url": "http://localhost:8000"
+    }
+  ],
+  "users": [
+    4,
+    16,
+    32
+  ],
+  "duration": 60,
+  "max_tokens": 128,
+  "repeats": 2,
+  "prompts": "prompts/long_2k.jsonl",
+  "startup_timeout": 1800
+}

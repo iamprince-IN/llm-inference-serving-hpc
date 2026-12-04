@@ -1,0 +1,13 @@
+{
+  "_registered": "2026-12-03 15:06:08",
+  "_commit": "0a00a2e",
+  "C7": "Same-session 16-bit control: within ~5% of E3 from 8 users up. The single-user point may differ (the intermittent host-side slowdown seen in 2 of 4 sessions).",
+  "C8": "Same-session 4-bit control: within ~5% of E4 from 8 users up.",
+  "E7c": "4-bit model split over 2 GPUs: per-token time ~ 10.6/2 + 2.8 (72 exchanges) + 0.49*users ms, so ~1.3-1.4x faster than one GPU at every load (efficiency ~0.65-0.70). Lower than the 16-bit split at low load (1.73x), because splitting halves the fixed cost and that cost is already small for 4-bit.",
+  "E7d": "Pipeline (half the layers per GPU): no faster than one GPU for 1 user (0.9-1.0x): the halves run one after the other, plus a PCIe hop. At 64-128 users: 1.6-1.9x, approaching two copies (2.0x), because only one small activation (~4 KB per token) crosses PCIe per step instead of 72 all-reduces. First-token wait worse than tensor parallel.",
+  "F": "Traces: at 1 user with CUDA graphs the GPU is busy only ~60-80% of the time (gaps = CPU scheduling between steps), lower in eager mode; matrix multiplies take >60% of GPU time at 1 user and attention grows at 32 users; under tensor parallel each NCCL kernel takes ~30-40 us and ~15-25% of GPU time at 1 user.",
+  "E4s": "Self-quantised AWQ: perplexity within +-0.15 of Qwen's own AWQ (10.14 with the vLLM method), i.e. +5-8% over 16-bit; checkpoint ~2 GiB; speed within 5% of Qwen's AWQ IF vLLM can serve it on Turing. Risk: the compressed-tensors 4-bit kernels may need a newer GPU; then quality is still checked in HF.",
+  "E10": "Long 2k-token prompts: with a budget of 8192 tokens per step a whole prompt lands in one step (~0.6-0.8 s of prefill), so other users see pauses of that length (worst gap); with 256 the pause is near a normal step (<0.15 s) but the first token takes longer (prompt spread over ~8 steps). Throughput roughly flat.",
+  "E11": "OLMoE (7B total, ~1.3B active): expert parallel <= tensor parallel at 1-8 users (0.8-1.0x) because its token exchange over PCIe is also latency-bound; closer at 64 users. It may not run at all on Turing (MoE kernels); if so, that is the result.",
+  "E12": "Draft model (0.5B, 4 guesses): 1.3-1.8x faster per token for 1 user (spare compute checks 4 guesses for one weight read), falling to <=1.0x by 32 users. n-gram: small gain on Dolly unless text repeated after the natural end of an answer (ignore_eos) inflates acceptance."
+}

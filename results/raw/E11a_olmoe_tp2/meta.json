@@ -1,0 +1,54 @@
+{
+  "config": {
+    "name": "E11a_olmoe_tp2",
+    "description": "OLMoE-1B-7B, tensor parallel over 2 GPUs.",
+    "model": "allenai/OLMoE-1B-7B-0924-Instruct",
+    "servers": [
+      {
+        "cmd": "vllm serve allenai/OLMoE-1B-7B-0924-Instruct --dtype half --max-model-len 4096 --gpu-memory-utilization 0.90 --port 8000 --no-enable-prefix-caching --tensor-parallel-size 2",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "0,1"
+        },
+        "url": "http://localhost:8000"
+      }
+    ],
+    "users": [
+      1,
+      8,
+      32,
+      64
+    ],
+    "duration": 60,
+    "max_tokens": 128,
+    "repeats": 2,
+    "prompts": "prompts/dolly_200_olmoe.jsonl",
+    "startup_timeout": 1800
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.22.2",
+    "vllm": "0.34.0",
+    "gpu": [
+      "Tesla T4, 15360 MiB, 580.178.04",
+      "Tesla T4, 15360 MiB, 580.178.04"
+    ],
+    "git_commit": "0a00a2e"
+  },
+  "kv_cache_log_lines": [
+    "E11a_olmoe_tp2_server0.log: (EngineCore pid=2337) INFO 12-03 16:59:47 [utils.py:419] Using LBNHC KV cache layout.",
+    "E11a_olmoe_tp2_server0.log: (Worker_TP0 pid=2361) INFO 12-03 17:00:48 [gpu_worker.py:795] Available KV cache memory: 6.14 GiB",
+    "E11a_olmoe_tp2_server0.log: (EngineCore pid=2337) INFO 12-03 17:00:48 [shm_broadcast.py:878] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).",
+    "E11a_olmoe_tp2_server0.log: (EngineCore pid=2337) INFO 12-03 17:01:49 [shm_broadcast.py:878] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).",
+    "E11a_olmoe_tp2_server0.log: (Worker_TP0 pid=2361) INFO 12-03 17:02:17 [gpu_worker.py:1175] Free memory on device (14.32/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 6.88 GiB for consumed memory (weights + non-torch), 0.08 GiB for peak activation, and 1.01 GiB for CUDAGraph memory. ",
+    "E11a_olmoe_tp2_server0.log: (Worker_TP1 pid=2360) INFO 12-03 17:02:17 [gpu_worker.py:1175] Free memory on device (14.32/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 6.88 GiB for consumed memory (weights + non-torch), 0.08 GiB for peak activation, and 1.01 GiB for CUDAGraph memory. ",
+    "E11a_olmoe_tp2_server0.log: (Worker_TP0 pid=2361) INFO 12-03 17:02:19 [extensible_kv_cache.py:693] Memory after warmup: 6.39 GiB free, 0.03 GiB committed to the KV cache, 0.32 GiB kept for transient activations (0.25 GiB allocated at peak, 0.32 GiB of torch reservation growth); 1248 KV cache blocks (4.88 GiB) fit within the re",
+    "E11a_olmoe_tp2_server0.log: (Worker_TP1 pid=2360) INFO 12-03 17:02:19 [extensible_kv_cache.py:693] Memory after warmup: 6.39 GiB free, 0.03 GiB committed to the KV cache, 0.32 GiB kept for transient activations (0.25 GiB allocated at peak, 0.32 GiB of torch reservation growth); 1248 KV cache blocks (4.88 GiB) fit within the re",
+    "E11a_olmoe_tp2_server0.log: (EngineCore pid=2337) INFO 12-03 17:02:19 [kv_cache_utils.py:1168] GPU KV cache size: 79,872 tokens, Maximum concurrency for 4,096 tokens per request: 19.50x",
+    "E11a_olmoe_tp2_server0.log: (Worker_TP0 pid=2361) INFO 12-03 17:02:19 [extensible_kv_cache.py:536] Extended KV cache to 1248 blocks (4.88 GiB).",
+    "E11a_olmoe_tp2_server0.log: (Worker_TP1 pid=2360) INFO 12-03 17:02:19 [extensible_kv_cache.py:536] Extended KV cache to 1248 blocks (4.88 GiB).",
+    "E11a_olmoe_tp2_server0.log: (EngineCore pid=2337) INFO 12-03 17:02:19 [core.py:451] init engine (profile, create kv cache, warmup model) took 151.79 s (compilation: 26.84 s)"
+  ],
+  "started": "2026-12-03 17:02:22"
+}

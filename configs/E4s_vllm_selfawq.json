@@ -1,0 +1,25 @@
+{
+  "name": "E4s_vllm_selfawq",
+  "description": "AWQ checkpoint quantised by me with llm-compressor.",
+  "model": "qwen3b-selfawq",
+  "servers": [
+    {
+      "cmd": "vllm serve /tmp/qwen3b-selfawq --served-model-name qwen3b-selfawq --dtype half --max-model-len 4096 --gpu-memory-utilization 0.90 --port 8000 --no-enable-prefix-caching",
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0"
+      },
+      "url": "http://localhost:8000"
+    }
+  ],
+  "users": [
+    1,
+    8,
+    32,
+    128
+  ],
+  "duration": 60,
+  "max_tokens": 128,
+  "repeats": 2,
+  "prompts": "prompts/dolly_200.jsonl",
+  "startup_timeout": 1800
+}

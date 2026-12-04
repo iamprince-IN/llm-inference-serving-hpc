@@ -1,0 +1,25 @@
+{
+  "name": "E12b_spec_ngram",
+  "description": "Speculative decoding, n-gram prompt lookup, 4 tokens.",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "servers": [
+    {
+      "cmd": "vllm serve Qwen/Qwen2.5-3B-Instruct --dtype half --max-model-len 4096 --gpu-memory-utilization 0.90 --port 8000 --no-enable-prefix-caching --speculative-config '{\"method\": \"ngram\", \"num_speculative_tokens\": 4, \"prompt_lookup_max\": 4, \"prompt_lookup_min\": 2}'",
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0"
+      },
+      "url": "http://localhost:8000"
+    }
+  ],
+  "users": [
+    1,
+    4,
+    8,
+    32
+  ],
+  "duration": 60,
+  "max_tokens": 128,
+  "repeats": 2,
+  "prompts": "prompts/dolly_200.jsonl",
+  "startup_timeout": 1800
+}

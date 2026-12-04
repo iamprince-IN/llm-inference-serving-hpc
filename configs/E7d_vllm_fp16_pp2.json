@@ -1,0 +1,26 @@
+{
+  "name": "E7d_vllm_fp16_pp2",
+  "description": "16-bit, pipeline parallel over 2 GPUs.",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "servers": [
+    {
+      "cmd": "vllm serve Qwen/Qwen2.5-3B-Instruct --dtype half --max-model-len 4096 --gpu-memory-utilization 0.90 --port 8000 --no-enable-prefix-caching --pipeline-parallel-size 2",
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0,1"
+      },
+      "url": "http://localhost:8000"
+    }
+  ],
+  "users": [
+    1,
+    8,
+    32,
+    64,
+    128
+  ],
+  "duration": 90,
+  "max_tokens": 128,
+  "repeats": 3,
+  "prompts": "prompts/dolly_200.jsonl",
+  "startup_timeout": 1800
+}
